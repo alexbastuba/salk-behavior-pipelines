@@ -1,5 +1,5 @@
 # This code will take homecage recording and separate into each cage and date. 
-# Params include path of recording directory, destinarion directory, and a list of camera numbers
+# Params include path of recording directory, destination directory, and a list of camera numbers
 
 import os
 import shutil
