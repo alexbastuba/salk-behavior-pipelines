@@ -1,10 +1,19 @@
 # Multi-GPU SLEAP Inference Pipeline
 
-Eight Jupyter notebooks (4 GPUs × 2 experiment cohorts) that distribute SLEAP pose-estimation inference across a 4-GPU Linux compute node. Each notebook owns one GPU and processes its assigned share of the video list using parallel workers.
+Jupyter notebooks that distribute SLEAP pose-estimation inference across multiple GPUs. Each notebook owns one GPU and processes its assigned, non-overlapping share of the video list using parallel workers.
+
+## Directory layout
+
+| Directory | What it is | Scale |
+|---|---|---|
+| [`archive/`](./archive/) | The single-node production pipeline that ran across cohorts | 1 node, 4 GPUs |
+| [`multi-node-inference/`](./multi-node-inference/) | Scale-out variant demonstrating the same partitioning strategy across a heterogeneous cluster | 3 nodes, 10 GPUs |
+
+The rest of this document describes the single-node production pipeline in `archive/`. For the multi-node design and how the partition/GPU decoupling works, see [`multi-node-inference/README.md`](./multi-node-inference/README.md).
 
 ## Problem it solves
 
-Each experiment cohort produces 84 videos requiring SLEAP inference. Running them sequentially on a single GPU would take hours; this pipeline saturates all 4 GPUs simultaneously, cutting wall-clock time by ~4×.
+Each experiment cohort produces 84 videos requiring SLEAP inference. Running them sequentially on a single GPU would take hours; this pipeline saturates all 4 GPUs simultaneously, cutting wall-clock time by ~4×. The multi-node variant pushes that further, fanning the same workload out to 10 GPUs across 3 machines.
 
 ## Workflow
 

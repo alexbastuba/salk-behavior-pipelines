@@ -5,7 +5,7 @@ Research data infrastructure built for the Salk Institute's mouse behavioral neu
 | Pipeline | What it does | Environment |
 |---|---|---|
 | [`hcm-video-organization/`](./hcm-video-organization/) | Moves raw MP4s off the recording workstation and sorts them onto network storage by cage and date | Windows workstation → NAS |
-| [`sleap-inference/`](./sleap-inference/) | Distributes SLEAP pose-estimation inference across 4 GPUs with parallel workers per GPU | 4-GPU Linux compute node |
+| [`sleap-inference/`](./sleap-inference/) | Distributes SLEAP pose-estimation inference across GPUs with parallel workers per GPU — single-node (4-GPU) production pipeline plus a 10-GPU, 3-node scale-out variant | 4-GPU Linux compute node → 3-node cluster |
 
 Both pipelines ran in production across multiple experiment cohorts — 84 videos per cohort, across 4 recording cages.
 
