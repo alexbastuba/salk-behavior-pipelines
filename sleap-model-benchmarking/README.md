@@ -78,6 +78,10 @@ rm temp.predictions.slp
 The `.slp` predictions file is throwaway scaffolding; the **rendered `.mp4` is the
 deliverable** that goes to review.
 
+> **Rendering two models at once.** The above benchmarks one model on one subject. To get
+> mouse *and* cricket skeletons in a single clip — they're tracked by separate models into
+> separate `.slp` files — see [`skeleton-merge/`](./skeleton-merge/).
+
 ## File / render naming convention
 
 Benchmark scripts and their output clips share one encoded name:
@@ -114,6 +118,7 @@ the lighting the experiment actually spans.
 |---|---|
 | [`scripts/`](./scripts/) | The benchmark-render shell scripts, one per model-version × clip × condition |
 | [`renders/`](./renders/) | The rendered annotated `.mp4` clips produced by those scripts (PI-approved for release) |
+| [`skeleton-merge/`](./skeleton-merge/) | Tutorial + notebook for combining separate mouse and cricket `.slp` predictions into a **single** render, so both animals' skeletons appear in one clip |
 
 > **Being populated.** This directory is an initial framework. One representative script
 > is included; additional scripts and the rendered mouse/cricket benchmark clips are being
