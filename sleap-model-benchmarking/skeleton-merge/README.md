@@ -75,7 +75,7 @@ conda run -n sleap sleap-track \
 --tracking.pre_cull_to_target 1 --tracking.pre_cull_iou_threshold 0.8 \
 --tracking.similarity iou --tracking.match hungarian --tracking.track_window 5 \
 --tracking.post_connect_single_breaks 1 \
--o temp.predictions.mouse.slp --verbosity json --no-empty-frames
+-o temp.predictions.mouse --verbosity json --no-empty-frames
 ```
 
 ### 2 — Track the cricket
@@ -85,8 +85,12 @@ conda run -n sleap sleap-track \
 ../group_hunting_example.mp4 \
 -m /snlkt/sounak/data/hunting/sleap/cricket_tracking/models/v2_250903_173720.single_instance.n=700/training_config.json \
 --tracking.tracker none \
--o temp.predictions.cricket.slp --verbosity json --no-empty-frames
+-o temp.predictions.cricket --verbosity json --no-empty-frames
 ```
+
+> **Note the `-o` names have no extension.** `sleap-track` appends `.slp` itself, so these
+> two commands produce `temp.predictions.mouse.slp` and `temp.predictions.cricket.slp` —
+> which is what the notebook expects in step 3. Don't add the extension yourself.
 
 > The source video here is deliberately short. On a full behavior recording, add
 > `--frames <start>-<end>` to both commands to process only the segment you intend to
