@@ -122,8 +122,8 @@ output.
 
 > **Tips.** Drop `-f` below the source framerate for a slow-motion clip. If you used
 > `--frames` during tracking, pass the same range here. `--marker_size` is worth tuning to
-> the animal size — the cricket is small, and the benchmark scripts in
-> [`../scripts/`](../scripts/) use `1` where this uses `4`.
+> the animal size — the cricket is small, and the mouse benchmark scripts in
+> [`../mouse/`](../mouse/) use `1` where this uses `4`.
 
 ## Caveats
 
@@ -136,8 +136,8 @@ output.
 
 ## Where this fits
 
-This sits alongside the per-model benchmark scripts in [`../scripts/`](../scripts/). Those
-answer *"how well does model vN track its own subject?"* — this one answers *"what does
+This sits alongside the per-subject benchmark scripts in [`../mouse/`](../mouse/) and
+[`../cricket/`](../cricket/). Those answer *"how well does model vN track its own subject?"* — this one answers *"what does
 the interaction look like with both models' output on screen at once?"*, which is the clip
 you actually want in a lab meeting or a figure.
 

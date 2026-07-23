@@ -33,8 +33,8 @@ model (Murali et al., SfN 2025).
 
 ## The technique
 
-Each benchmark is a single self-contained shell script (see
-[`scripts/`](./scripts/)). It does three things:
+Each benchmark is a single self-contained shell script (see [`mouse/`](./mouse/) and
+[`cricket/`](./cricket/)). It does three things:
 
 **1. Track a fixed segment with a candidate model**
 
@@ -114,16 +114,31 @@ the lighting the experiment actually spans.
 
 ## Repository contents
 
+Benchmarks are organized by subject. Each subject folder holds the `.sh` benchmark scripts
+and their rendered `.mp4` clips side by side, in model-version order — so a folder reads as
+that model's progression.
+
 | Path | Contents |
 |---|---|
-| [`scripts/`](./scripts/) | The benchmark-render shell scripts, one per model-version × clip × condition |
-| [`renders/`](./renders/) | The rendered annotated `.mp4` clips produced by those scripts (PI-approved for release) |
+| [`mouse/`](./mouse/) | Mouse (`multi_instance`, two-animal) benchmark scripts + rendered clips, by model version |
+| [`cricket/`](./cricket/) | Cricket (`single_instance`) benchmark scripts + rendered clips, by model version |
 | [`skeleton-merge/`](./skeleton-merge/) | Tutorial + notebook for combining separate mouse and cricket `.slp` predictions into a **single** render, so both animals' skeletons appear in one clip |
 
-> **Being populated.** This directory is an initial framework. One representative script
-> is included; additional scripts and the rendered mouse/cricket benchmark clips are being
-> added. See [`renders/README.md`](./renders/README.md) for how the video files are handled
-> in git.
+> **Being populated.** This directory is an initial framework. One representative mouse
+> script is included; the remaining mouse and cricket scripts and their rendered clips are
+> being added. The clips need the size decision below before they land.
+
+## Video files in git
+
+Rendered clips are binary and live permanently in git history, and GitHub warns above
+50 MB / rejects above 100 MB per file. When the `.mp4`s land, the approach will be chosen
+by size:
+
+- **Small clips** — commit directly.
+- **Larger clips** — track via Git LFS (a `.gitattributes` rule for the subject folders'
+  `*.mp4`).
+- **Inline preview** — short **GIF** versions may be committed so the benchmarks render
+  directly in the README on GitHub without a download.
 
 ## Environment
 
