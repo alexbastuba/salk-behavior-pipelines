@@ -1,0 +1,14 @@
+# change: filename
+# 	sleap-track: video path, frames, model
+#	sleap-render: output path (file title), frames
+
+conda run -n sleap sleap-track /snlkt/sounak/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20251212_hunt-x-5-c-1_Video_test.avi \
+-m /snlkt/sounak/data/hunting/sleap/cricket_tracking/models/v5_light251210_004155.single_instance/training_config.json \
+--frames 27456-29286 --tracking.tracker none \
+-o temp.predictions.slp --verbosity json --no-empty-frames
+
+conda run -n sleap sleap-render temp.predictions.slp \
+-o v5_20251212_hunt_x5_c1_trial5_LIGHT.mp4 \
+-f 30 --frames 27456-29286 --show_edges 1 --palette "five+" --distinctly_color "instances" --marker_size 1
+
+rm temp.predictions.slp
