@@ -6,9 +6,14 @@ Research data infrastructure and model-development work built for the Salk Insti
 |---|---|---|
 | [`hcm-video-organization/`](./hcm-video-organization/) | Moves raw MP4s off the recording workstation and sorts them onto network storage by cage and date | Windows workstation → NAS |
 | [`sleap-model-benchmarking/`](./sleap-model-benchmarking/) | Qualitatively evaluates iteratively-trained SLEAP models by rendering their predictions onto fixed video clips for PI review — the model-development loop behind the inference pipeline | 4-GPU Linux compute node |
-| [`sleap-inference/`](./sleap-inference/) | Distributes SLEAP pose-estimation inference across GPUs with parallel workers per GPU — single-node (4-GPU) production pipeline plus a 10-GPU, 3-node scale-out variant | 4-GPU Linux compute node → 3-node cluster |
+| [`sleap-inference/archive/`](./sleap-inference/archive/) | Single-node production pipeline — pins one notebook per GPU, parallel workers on each | 1 node, 4 GPUs |
+| [`sleap-inference/multi-node-inference/`](./sleap-inference/multi-node-inference/) | Scale-out variant fanning the same workload across a heterogeneous cluster — **a reconstruction, not original artifacts** | 3 nodes, 10 GPUs |
 
-The two data pipelines ran in production across multiple experiment cohorts — 84 videos per cohort, across 4 recording cages. The models they run were developed and validated with the benchmarking workflow.
+`hcm-video-organization/` and `sleap-inference/archive/` ran in production across multiple experiment cohorts — 84 videos per cohort, across 4 recording cages. The models they run were developed and validated with the benchmarking workflow.
+
+> **The 10-GPU multi-node variant is a reconstruction.** This workload did run across 3 nodes and 10 GPUs, but those original scripts were not retained. The notebooks in [`multi-node-inference/`](./sleap-inference/multi-node-inference/) rebuild that design from the single-node pipeline that *was* kept. They document the approach, not the code that ran at the time.
+
+The partitioning design is the most interesting thing here: the *local GPU index* (`--gpu 0–3`, which physical card to run on) is decoupled from the *global partition index* (`0–9`, which slice of the video list to claim), joined by a `NODE_OFFSETS` table mapping each hostname to its starting offset. Because every worker applies the same deterministic `random.seed(42)` shuffle before `np.array_split`, all ten workers on three separate machines independently derive disjoint, gap-free slices — no shared queue, no scheduler, no cross-node coordination at all.
 
 ## Background
 
