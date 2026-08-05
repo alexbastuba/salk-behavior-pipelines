@@ -1,0 +1,16 @@
+conda run -n sleap sleap-track \
+/nas/nas/labshare/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20250729_hunt_c4_Video_test1.avi \
+--frames 33692-34222 \
+-m /nas/labshare/data/hunting/sleap/mouse_tracking/models/v1_bottom_up_250916_165229.multi_instance/training_config.json \
+--tracking.tracker simple --tracking.target_instance_count 2 \
+--tracking.pre_cull_to_target 1 --tracking.pre_cull_iou_threshold 0.8 \
+--tracking.similarity iou --tracking.match hungarian --tracking.track_window 5 \
+--tracking.post_connect_single_breaks 1 \
+-o temp.predictions.slp --verbosity json --no-empty-frames
+
+conda run -n sleap sleap-render temp.predictions.slp \
+-o v1_bottom_up_simple_20250729_hunt-c-4_trial7_0vs2_hunt-c-4-0.mp4 \
+-f 30 --frames 33692-34222 --show_edges 1 --palette "five+" \
+--distinctly_color "instances" --marker_size 1
+
+rm temp.predictions.slp
