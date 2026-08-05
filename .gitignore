@@ -1,1 +1,10 @@
 .DS_Store
+
+# Media and SLEAP data artifacts.
+# Rendered benchmark clips are the qualitative deliverable, but they are large
+# binaries that would live permanently in history. They stay local, alongside
+# the source video and the SLEAP prediction/analysis files.
+*.mp4
+*.avi
+*.slp
+*.h5
