@@ -1,0 +1,115 @@
+#!/bin/sh
+# Pre-commit guard for salk-behavior-pipelines.
+#
+# Install (one line, from the repo root):
+#     git config core.hooksPath .githooks
+#
+# Two checks, stdlib-only (no nbstripout / no pip install required):
+#
+#   1. STRIP  — clears outputs and execution counts from staged .ipynb files,
+#               then re-stages them. Notebook outputs are where stray internal
+#               identifiers hide (file listings, tracebacks, stdout paths).
+#
+#   2. DENY   — fails the commit if a known internal identifier appears in a staged
+#               filename or anywhere in staged content, in any syntactic context.
+#               Checking bare tokens catches what path-shaped patterns miss:
+#               identifiers split across string literals by os.path.join(os.sep, ...).
+#               Checking filenames catches what content substitution misses, since
+#               rewriting a file's contents never renames the file.
+#
+# To bypass in an emergency: git commit --no-verify
+python3 - <<'PY'
+import json, subprocess, sys
+
+def staged_files():
+    out = subprocess.check_output(
+        ['git', 'diff', '--cached', '--name-only', '--diff-filter=ACM']
+    ).decode()
+    return [f for f in out.split('\n') if f]
+
+# ---------------------------------------------------------------- 1. STRIP
+cleaned = []
+for path in [f for f in staged_files() if f.endswith('.ipynb')]:
+    try:
+        with open(path, encoding='utf-8') as fh:
+            nb = json.load(fh)
+    except (OSError, ValueError):
+        continue
+    dirty = False
+    for cell in nb.get('cells', []):
+        if cell.get('outputs'):
+            cell['outputs'] = []
+            dirty = True
+        if cell.get('execution_count') is not None:
+            cell['execution_count'] = None
+            dirty = True
+    if dirty:
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump(nb, fh, indent=1, ensure_ascii=False)
+            fh.write('\n')
+        cleaned.append(path)
+
+if cleaned:
+    subprocess.check_call(['git', 'add', '--'] + cleaned)
+    sys.stderr.write('pre-commit: stripped outputs from %d notebook(s):\n' % len(cleaned))
+    for p in cleaned:
+        sys.stderr.write('    %s\n' % p)
+
+# ----------------------------------------------------------------- 2. DENY
+# Bare tokens, matched in any context — not anchored to path shape.
+DENY = [
+    'snlkt',
+    'nadata',
+    'sounak',
+    'abastuba',
+    'node32',
+    'node33',
+    'node34',
+    'Food_Dep',
+    'TeamValence',
+    'V:\\',
+]
+
+# This file necessarily contains every denied token, in DENY above. Scanning it
+# would make the hook block its own commit, so it is exempt from the content scan.
+SELF = '.githooks/pre-commit'
+
+hits = []
+for path in staged_files():
+    if path == SELF:
+        continue
+
+    # 2a. The path itself. Content substitution does not rename files, so a
+    #     notebook named for a real host slips through a content-only check.
+    for token in DENY:
+        if token in path:
+            hits.append((path, 0, token, '<filename>'))
+
+    # 2b. The staged blob, not the worktree file.
+    try:
+        blob = subprocess.check_output(
+            ['git', 'show', ':' + path], stderr=subprocess.DEVNULL
+        ).decode('utf-8', errors='replace')
+    except subprocess.CalledProcessError:
+        continue
+    for lineno, line in enumerate(blob.split('\n'), 1):
+        for token in DENY:
+            if token in line:
+                hits.append((path, lineno, token, line.strip()[:110]))
+
+if hits:
+    sys.stderr.write(
+        '\npre-commit: BLOCKED — internal identifier(s) found in staged content.\n\n'
+    )
+    for path, lineno, token, snippet in hits[:40]:
+        where = path if lineno == 0 else '%s:%d' % (path, lineno)
+        sys.stderr.write('  %s\n' % where)
+        sys.stderr.write('    matched %r in: %s\n' % (token, snippet))
+    if len(hits) > 40:
+        sys.stderr.write('\n  ... and %d more.\n' % (len(hits) - 40))
+    sys.stderr.write(
+        '\n  Replace with the documented placeholders (see the "Note on paths"\n'
+        '  section of README.md), or bypass with: git commit --no-verify\n\n'
+    )
+    sys.exit(1)
+PY

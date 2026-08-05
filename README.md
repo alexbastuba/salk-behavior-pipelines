@@ -22,3 +22,13 @@ Experiments use Bonsai to record continuous video from multiple homecage cameras
 These directories are the infrastructure that makes that workflow repeatable across cohorts — from moving raw video, to developing and validating the pose models, to running them at scale.
 
 > **Note on paths.** Infrastructure identifiers throughout this repo — the NAS root (`/nas/...`), home directories, cluster hostnames (`node01`–`node03`), and the Windows share (`N:\`) — are placeholders standing in for internal Salk values. They preserve the shape of the originals so the examples still read correctly, but the commands will not run as-is without repointing them. Command structure, flags, and arguments are unmodified.
+
+## Pre-commit hook
+
+A guard in [`.githooks/pre-commit`](./.githooks/pre-commit) keeps internal identifiers and notebook output from re-entering the repo. Install it once, from the repo root:
+
+```
+git config core.hooksPath .githooks
+```
+
+It does two things on every commit: clears outputs and execution counts from staged notebooks (re-staging what it rewrites), and fails the commit if a known internal identifier appears in a staged filename or anywhere in staged content. Matching on bare tokens rather than path shapes is deliberate — the notebooks build paths as `os.path.join(os.sep, "...", ...)`, which no path-shaped pattern catches. Python 3 only; no `nbstripout` or other install required. Bypass with `git commit --no-verify`.
