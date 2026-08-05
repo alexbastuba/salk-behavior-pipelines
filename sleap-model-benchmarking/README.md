@@ -114,31 +114,17 @@ the lighting the experiment actually spans.
 
 ## Repository contents
 
-Benchmarks are organized by subject. Each subject folder holds the `.sh` benchmark scripts
-and their rendered `.mp4` clips side by side, in model-version order — so a folder reads as
-that model's progression.
+Benchmarks are organized by subject. Each subject folder holds that subject's `.sh`
+benchmark scripts in model-version order, so a folder reads as that model's progression.
 
 | Path | Contents |
 |---|---|
-| [`mouse/`](./mouse/) | Mouse (`multi_instance`, two-animal) benchmark scripts + rendered clips, by model version |
-| [`cricket/`](./cricket/) | Cricket (`single_instance`) benchmark scripts + rendered clips, by model version |
+| [`mouse/`](./mouse/) | Mouse (`multi_instance`, two-animal) benchmark scripts, by model version |
+| [`cricket/`](./cricket/) | Cricket (`single_instance`) benchmark scripts, by model version |
 | [`skeleton-merge/`](./skeleton-merge/) | Tutorial + notebook for combining separate mouse and cricket `.slp` predictions into a **single** render, so both animals' skeletons appear in one clip |
 
-> **Being populated.** This directory is an initial framework. One representative mouse
-> script is included; the remaining mouse and cricket scripts and their rendered clips are
-> being added. The clips need the size decision below before they land.
-
-## Video files in git
-
-Rendered clips are binary and live permanently in git history, and GitHub warns above
-50 MB / rejects above 100 MB per file. When the `.mp4`s land, the approach will be chosen
-by size:
-
-- **Small clips** — commit directly.
-- **Larger clips** — track via Git LFS (a `.gitattributes` rule for the subject folders'
-  `*.mp4`).
-- **Inline preview** — short **GIF** versions may be committed so the benchmarks render
-  directly in the README on GitHub without a download.
+The `.sh` scripts are the public artifact; the rendered clips they produce are held
+internally.
 
 ## Environment
 
