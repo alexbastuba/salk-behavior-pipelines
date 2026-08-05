@@ -63,4 +63,4 @@ Worker count was bumped from 2 to 4 between cohorts after confirming the higher 
 
 - SLEAP 1.2.9 / TensorFlow 2.6.3 / Python 3.7
 - 4× NVIDIA GPUs on a shared Linux compute node (Debian 12)
-- Input videos and output files on `/snlkt/` NAS, mounted on the compute node
+- Input videos and output files on `/nas/` NAS, mounted on the compute node

@@ -70,7 +70,7 @@ lives inside the mouse project**:
 ```bash
 conda run -n sleap sleap-track \
 ../group_hunting_example.mp4 \
--m /snlkt/sounak/data/hunting/sleap/mouse_tracking/models/v1_bottom_up_250916_165229.multi_instance/training_config.json \
+-m /nas/labshare/data/hunting/sleap/mouse_tracking/models/v1_bottom_up_250916_165229.multi_instance/training_config.json \
 --tracking.tracker simple --tracking.target_instance_count 2 \
 --tracking.pre_cull_to_target 1 --tracking.pre_cull_iou_threshold 0.8 \
 --tracking.similarity iou --tracking.match hungarian --tracking.track_window 5 \
@@ -83,7 +83,7 @@ conda run -n sleap sleap-track \
 ```bash
 conda run -n sleap sleap-track \
 ../group_hunting_example.mp4 \
--m /snlkt/sounak/data/hunting/sleap/cricket_tracking/models/v2_250903_173720.single_instance.n=700/training_config.json \
+-m /nas/labshare/data/hunting/sleap/cricket_tracking/models/v2_250903_173720.single_instance.n=700/training_config.json \
 --tracking.tracker none \
 -o temp.predictions.cricket --verbosity json --no-empty-frames
 ```
@@ -155,4 +155,4 @@ See the [benchmarking README](../README.md) for the surrounding model-developmen
   `Skeleton` / `Instance.from_numpy` API)
 - Mouse model: `v1_bottom_up_250916_165229.multi_instance`
 - Cricket model: `v2_250903_173720.single_instance.n=700`
-- Source clips and models on the `/snlkt/` NAS
+- Source clips and models on the `/nas/` NAS

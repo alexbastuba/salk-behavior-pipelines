@@ -1,6 +1,6 @@
-conda run -n sleap sleap-track /snlkt/sounak/data/hunting/hunt_cohort-2/01_raw/01_hunting/day2_20250903/01_bonsai/\
+conda run -n sleap sleap-track /nas/labshare/data/hunting/hunt_cohort-2/01_raw/01_hunting/day2_20250903/01_bonsai/\
 20250903_hunt_c2_c1_Video_test.avi \
--m /snlkt/sounak/data/hunting/sleap/cricket_tracking/models/v3_250904_165406.single_instance.n=800/training_config.json \
+-m /nas/labshare/data/hunting/sleap/cricket_tracking/models/v3_250904_165406.single_instance.n=800/training_config.json \
 --frames 1757-4567 --tracking.tracker none \
 -o temp.predictions.slp --verbosity json --no-empty-frames
 

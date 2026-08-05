@@ -7,8 +7,8 @@ import datetime
 
 
 #USER INPUT CHUNK:
-local_source = "D:\\OutputStreams\\TeamValence\\Food_Dep_Cohort_6"
-server_destination = "V:\\HCM_Videos\\Food_Dep_Cohort_6"
+local_source = "D:\\OutputStreams\\TeamAlpha\\Study_Cohort_6"
+server_destination = "N:\\HCM_Videos\\Study_Cohort_6"
 
 cam_to_cage = {"cam.09" : "NAC_019_020_021", 
 "cam.10" : "NAC_016_017_018", 

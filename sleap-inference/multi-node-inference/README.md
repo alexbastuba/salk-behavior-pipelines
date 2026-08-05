@@ -28,7 +28,7 @@ Across multiple nodes those two concepts have to be separated:
 A node offset maps the two together:
 
 ```python
-NODE_OFFSETS = {"node32": 0, "node33": 2, "node34": 6}
+NODE_OFFSETS = {"node01": 0, "node02": 2, "node03": 6}
 PARTITION = NODE_OFFSETS[NODE] + GPU   # global slice index (0–9)
 ```
 
@@ -40,9 +40,9 @@ and carve out disjoint, gap-free slices with no cross-node coordination required
 
 | Node | GPUs | Local GPU → Global partition |
 |---|---|---|
-| `node32` | 2 | `0→0`, `1→1` |
-| `node33` | 4 | `0→2`, `1→3`, `2→4`, `3→5` |
-| `node34` | 4 | `0→6`, `1→7`, `2→8`, `3→9` |
+| `node01` | 2 | `0→0`, `1→1` |
+| `node02` | 4 | `0→2`, `1→3`, `2→4`, `3→5` |
+| `node03` | 4 | `0→6`, `1→7`, `2→8`, `3→9` |
 
 For an 84-video cohort, `np.array_split` yields 4 slices of 9 and 6 slices of 8 — total
 84, verified non-overlapping and complete.
@@ -57,7 +57,7 @@ Parallel_Processing_Inference.10gpu.x6.<node>_gpu<N>_<workers>_worker.ipynb
 |---|---|---|
 | `10gpu` | fixed | Marks the 10-GPU scale-out variant |
 | `x6` | `x6` | Experiment cohort used for the demo |
-| `<node>` | `node32`, `node33`, `node34` | Physical machine the notebook runs on |
+| `<node>` | `node01`, `node02`, `node03` | Physical machine the notebook runs on |
 | `gpu<N>` | `gpu0`–`gpu3` | Local GPU index on that node |
 | `<workers>_worker` | `4_worker` | Parallel jobs per GPU |
 

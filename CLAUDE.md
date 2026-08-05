@@ -8,7 +8,7 @@ the path from raw homecage-monitor recordings, through the iteratively-trained S
 models that process them, to GPU-distributed inference output ready for behavioral analysis.
 
 **Nothing here runs locally.** The code targets Salk compute nodes, a `sleap` conda env, and
-the `/snlkt/` NAS — none of which exist on this machine. There is no build, no test suite,
+the `/nas/` NAS — none of which exist on this machine. There is no build, no test suite,
 and no dependency install. Don't propose one. Most changes are documentation and clarity
 rather than new features.
 
@@ -27,6 +27,15 @@ never quietly normalize it while writing docs.
 When a discrepancy looks real, document *why* it's correct rather than editing it away —
 see `sleap-model-benchmarking/skeleton-merge/README.md` (the note under step 2), which
 explains the `-o` extension so the next reader doesn't re-make the same wrong fix.
+
+> **Paths are genericized; command structure is not.** Because this repo is public, real
+> infrastructure identifiers have been replaced with placeholders that preserve their shape —
+> the NAS root is `/nas/...`, home directories are `researcher`, cluster hosts are
+> `node01`/`node02`/`node03`, and the Windows share is `N:\`. The commands therefore will not
+> run as-is without repointing those paths. This is redaction, not fabrication: flags,
+> argument order, and command structure remain verified ground truth and are still governed by
+> the rule above. Genericizing a path does not make a command wrong, only non-specific — so
+> redaction is allowed where quiet "normalization" of command text is not.
 
 **2. Benchmarking here is qualitative.** The rendered `.mp4` *is* the deliverable, and
 evaluation is human review — including by the PI. **Never fabricate mAP, accuracy, or any
@@ -98,11 +107,11 @@ LFS is **not** set up yet — see the "Video files in git" section of
 - Cricket models: `v<N>_<YYMMDD_HHMMSS>.single_instance` (tracking disabled — one animal,
   no identity to maintain)
 - Both referenced by their `training_config.json`
-- 4× NVIDIA GPUs on a shared Debian 12 node; the scale-out variant spans `node32` (2 GPUs),
-  `node33` (4), and `node34` (4)
-- Videos, models, and output on the `/snlkt/` NAS
+- 4× NVIDIA GPUs on a shared Debian 12 node; the scale-out variant spans `node01` (2 GPUs),
+  `node02` (4), and `node03` (4)
+- Videos, models, and output on the `/nas/` NAS
 - `hcm-video-organization/` is the exception: it runs on a Windows workstation against a
-  `V:\` NAS share
+  `N:\` NAS share
 
 None of this exists on the local machine, so SLEAP behavior **cannot be verified here** —
 which is exactly why rule 1 matters.

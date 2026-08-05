@@ -3,9 +3,9 @@
 #	sleap-render: output path (file title), frames
 
 conda run -n sleap sleap-track \
-/snlkt/sounak/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20251212_hunt-x-5-c-1_Video_test.avi \
+/nas/labshare/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20251212_hunt-x-5-c-1_Video_test.avi \
 --frames 27456-29286 \
--m /snlkt/sounak/data/hunting/sleap/mouse_tracking/models/v3_bottom_up_251217_164122.multi_instance/training_config.json \
+-m /nas/labshare/data/hunting/sleap/mouse_tracking/models/v3_bottom_up_251217_164122.multi_instance/training_config.json \
 --tracking.tracker simple --tracking.target_instance_count 2 \
 --tracking.pre_cull_to_target 1 --tracking.pre_cull_iou_threshold 0.8 \
 --tracking.similarity iou --tracking.match hungarian --tracking.track_window 5 \

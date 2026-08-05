@@ -20,3 +20,5 @@ The partitioning design is the most interesting thing here: the *local GPU index
 Experiments use Bonsai to record continuous video from multiple homecage cameras, each mapping to a specific cage housing 2 mice. After recording, videos need to move from the acquisition workstation to a Linux NAS for compute. They are then processed with SLEAP — a machine-learning toolkit for multi-animal pose tracking — which extracts per-frame body keypoints for downstream behavioral analysis.
 
 These directories are the infrastructure that makes that workflow repeatable across cohorts — from moving raw video, to developing and validating the pose models, to running them at scale.
+
+> **Note on paths.** Infrastructure identifiers throughout this repo — the NAS root (`/nas/...`), home directories, cluster hostnames (`node01`–`node03`), and the Windows share (`N:\`) — are placeholders standing in for internal Salk values. They preserve the shape of the originals so the examples still read correctly, but the commands will not run as-is without repointing them. Command structure, flags, and arguments are unmodified.

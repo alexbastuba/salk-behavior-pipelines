@@ -145,4 +145,4 @@ by size:
 - SLEAP 1.2.9 (bottom-up / multi-instance models), run inside a `sleap` conda env
 - Candidate models: `v<N>_bottom_up_<YYMMDD_HHMMSS>.multi_instance`, referenced by their
   `training_config.json`
-- Source clips and models on the `/snlkt/` NAS
+- Source clips and models on the `/nas/` NAS

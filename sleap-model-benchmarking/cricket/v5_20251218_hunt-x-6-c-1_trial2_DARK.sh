@@ -2,8 +2,8 @@
 # 	sleap-track: video path, frames, model
 #	sleap-render: output path (file title), frames
 
-conda run -n sleap sleap-track /snlkt/sounak/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20251218_hunt-x-6-c-1_Video_test.avi \
--m /snlkt/sounak/data/hunting/sleap/cricket_tracking/models/v5_light251210_004155.single_instance/training_config.json \
+conda run -n sleap sleap-track /nas/labshare/data/hunting/01_processed/project_hunting/01_experiment_hunting/condition_hunting_together/01_bonsai_behavior/cropped_avi/20251218_hunt-x-6-c-1_Video_test.avi \
+-m /nas/labshare/data/hunting/sleap/cricket_tracking/models/v5_light251210_004155.single_instance/training_config.json \
 --frames 81619-85000 --tracking.tracker none \
 -o temp.predictions.slp --verbosity json --no-empty-frames
 
