@@ -11,6 +11,11 @@ GPU — each process a non-overlapping 1/10th slice of the curated video list.
 > [`../archive/`](../archive/), generalizing its partitioning strategy to a heterogeneous
 > 3-node cluster. Treat them as a faithful reconstruction of the design, not as the
 > exact code that ran at the time.
+>
+> This is visible in the artifacts themselves: these notebooks carry **no execution
+> output** — no stored results, no run logs, no cell counts — because they document the
+> design rather than a run. The single-node notebooks in [`../archive/`](../archive/)
+> were executed in production and did carry output, since stripped from this repository.
 
 ## The core idea
 
@@ -57,13 +62,15 @@ Parallel_Processing_Inference.10gpu.x6.<node>_gpu<N>_<workers>_worker.ipynb
 |---|---|---|
 | `10gpu` | fixed | Marks the 10-GPU scale-out variant |
 | `x6` | `x6` | Experiment cohort used for the demo |
-| `<node>` | `node01`, `node02`, `node03` | Physical machine the notebook runs on |
+| `<node>` | `node01`, `node02`, `node03` | Physical machine the notebook runs on (placeholder hostnames — see the note on paths in the [top-level README](../../README.md)) |
 | `gpu<N>` | `gpu0`–`gpu3` | Local GPU index on that node |
 | `<workers>_worker` | `4_worker` | Parallel jobs per GPU |
 
 ## How to run
 
-1. On each node, open the notebooks whose filename matches that hostname.
+1. On each node, open the notebooks whose filename matches that hostname. The hostnames in
+   these filenames (`node01`–`node03`) are placeholders, so map them to your own machines
+   first — `node01` is the 2-GPU node, `node02` and `node03` the 4-GPU nodes.
 2. Confirm the `NODE` and `GPU` values in the config cell match the file — they are
    pre-set per notebook, so normally there is nothing to edit.
 3. Run the manifest → selection → `processing_list.csv` cells **once** (the list lives on
