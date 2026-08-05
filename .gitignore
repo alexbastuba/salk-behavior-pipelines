@@ -8,3 +8,8 @@
 *.avi
 *.slp
 *.h5
+
+# Raw model-development project notes. Working source material for writing the
+# subject READMEs, kept local and unredacted — they reference colleagues by name
+# and carry internal paths, so they are never published.
+*_project_notes.txt
