@@ -37,6 +37,11 @@ explains the `-o` extension so the next reader doesn't re-make the same wrong fi
 > the rule above. Genericizing a path does not make a command wrong, only non-specific — so
 > redaction is allowed where quiet "normalization" of command text is not.
 
+A pre-commit hook enforces this rather than leaving it to review: it strips outputs from
+staged notebooks and fails the commit when a staged filename or staged content carries an
+internal identifier. The checks live in `.githooks/pre-commit`, and the one-line install
+step is in the top-level `README.md`. If it fires, fix the content — don't bypass it.
+
 **2. Benchmarking here is qualitative.** The rendered `.mp4` *is* the deliverable, and
 evaluation is human review — including by the PI. **Never fabricate mAP, accuracy, or any
 metric number** for these models. If a numeric claim seems wanted, say the evaluation is
@@ -59,14 +64,15 @@ validate the model → run it at scale.
 |---|---|
 | `hcm-video-organization/` | `MoveSortVideos.py` — copies raw Bonsai MP4s off the Windows acquisition workstation onto the NAS, sorted by cage and date |
 | `sleap-model-benchmarking/` | Qualitative evaluation of iteratively-trained SLEAP models — the model-development loop |
-| `sleap-model-benchmarking/mouse/`, `cricket/` | Per-subject `.sh` benchmark scripts beside their rendered `.mp4` clips, in model-version order |
+| `sleap-model-benchmarking/mouse/`, `cricket/` | Per-subject `.sh` benchmark scripts, in model-version order (the `.mp4` renders they produce are gitignored) |
 | `sleap-model-benchmarking/skeleton-merge/` | `merge.ipynb` + tutorial — combines separate mouse and cricket `.slp` predictions into one render |
 | `sleap-inference/archive/` | Single-node 4-GPU production pipeline that ran across cohorts |
 | `sleap-inference/multi-node-inference/` | 10-GPU / 3-node scale-out variant (a reconstruction — see rule 3) |
 
-The benchmarking layout is **subject-first and flat** by explicit choice: `.sh` scripts and
-their `.mp4` renders sit together in each subject folder, so a folder reads as that model's
-progression. Don't re-split it into `scripts/` + `renders/`.
+The benchmarking layout is **subject-first and flat** by explicit choice: each subject folder
+holds that subject's scripts in model-version order, so a folder reads as that model's
+progression. Renders sit alongside them in the working tree but are gitignored, so only the
+scripts are published. Don't re-split it into `scripts/` + `renders/`.
 
 ## Conventions
 
@@ -93,11 +99,9 @@ the problem it solves → the technique (with real command blocks) → naming co
 it demonstrates → contents table → environment. Markdown tables for anything enumerable,
 relative links between directories, `>` blockquotes for caveats and in-progress notes.
 
-**Video files in git.** Rendered clips are binary and live permanently in history; GitHub
-warns above 50 MB and rejects above 100 MB. Decide by size: commit small clips directly, use
-Git LFS for larger ones, and consider short GIFs so benchmarks render inline in the README.
-LFS is **not** set up yet — see the "Video files in git" section of
-`sleap-model-benchmarking/README.md`.
+**Media files.** Rendered `.mp4` clips, `.slp` predictions, and raw project notes are
+gitignored and never committed. The `.sh` scripts are the public artifact; clips are held
+internally. Don't propose LFS or inline GIFs.
 
 ## Environment (not reproducible locally)
 
