@@ -1,6 +1,6 @@
 # Salk Institute Behavior Pipelines
 
-Research data infrastructure and model-development work built for the Salk Institute's mouse behavioral neuroscience program. These directories cover the full path from raw homecage-monitor (HCM) recordings, through the iteratively-trained SLEAP models that process them, to GPU-processed pose-estimation output ready for behavioral analysis.
+Research data infrastructure and model-development work built for the Salk Institute's mouse behavioral neuroscience program. The directories below cover the full path from raw homecage-monitor (HCM) recordings, through the iteratively-trained SLEAP models that process them, to GPU-processed pose-estimation output ready for behavioral analysis.
 
 | Directory | What it does | Environment |
 |---|---|---|
@@ -14,6 +14,14 @@ Research data infrastructure and model-development work built for the Salk Insti
 > **The 10-GPU multi-node variant is a reconstruction.** This workload did run across 3 nodes and 10 GPUs, but those original scripts were not retained. The notebooks in [`multi-node-inference/`](./sleap-inference/multi-node-inference/) rebuild that design from the single-node pipeline that *was* kept. They document the approach, not the code that ran at the time.
 
 The partitioning design is the most interesting thing here: the *local GPU index* (`--gpu 0–3`, which physical card to run on) is decoupled from the *global partition index* (`0–9`, which slice of the video list to claim), joined by a `NODE_OFFSETS` table mapping each hostname to its starting offset. Because every worker applies the same deterministic `random.seed(42)` shuffle before `np.array_split`, all ten workers on three separate machines independently derive disjoint, gap-free slices — no shared queue, no scheduler, no cross-node coordination at all.
+
+## Three-chamber assay
+
+A separate recording stream from the HCM work above — different assay, different acquisition, no shared code.
+
+| Directory | What it does | Environment |
+|---|---|---|
+| [`three-chamber-video-cropping/`](./three-chamber-video-cropping/) | Crops apparatus video to a per-cohort region before pose estimation. A GUI sets the crop box against a real frame; crop size is locked across cohorts so all output is uniform. | Linux node, ffmpeg |
 
 ## Background
 
