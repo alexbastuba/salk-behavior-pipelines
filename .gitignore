@@ -9,6 +9,11 @@
 *.slp
 *.h5
 
+# Screenshots and figures from model development — training-state captures, crop
+# examples, hyperparameter comparisons. Local working material, not published.
+*.png
+*.jpg
+
 # Raw model-development project notes. Working source material for writing the
 # subject READMEs, kept local and unredacted — they reference colleagues by name
 # and carry internal paths, so they are never published.
