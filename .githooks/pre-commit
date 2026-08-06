@@ -59,6 +59,7 @@ if cleaned:
 # Bare tokens, matched in any context — not anchored to path shape.
 DENY = [
     'snlkt',
+    'synerji',
     'nadata',
     'sounak',
     'abastuba',
